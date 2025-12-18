@@ -4,16 +4,15 @@ import math
 import copy
 from cvxopt import matrix, solvers
 
-# Silence cvxopt progress
 solvers.options['show_progress'] = False
 
 # ---------- paramètres ----------
-v = np.array([0.0, 0.0])     # drift global (tu peux remettre [1.2,1.2] si tu veux)
+v = np.array([0.0, 0.0])      
 dt = 0.1
 alpha = 0.1
-D = 3.0                      # distance minimale
-k = 2.0                      # gain consensus pour followers
-k_leader = 2.0               # gain suivi trajectoire pour le leader (augmenté pour mieux suivre)
+D = 3.0                      
+k = 2.0                      
+k_leader = 2.0               
 
 # leader params
 leader_idx = 0
@@ -43,7 +42,7 @@ def plot_trajectories(hist, title="Consensus + Leader + CBF"):
 def leader_trajectory(t):
     # Trajectoire sinusoidale pour une visualisation claire du suivi
     x = leader_speed * t
-    y = 8.0 * math.sin(0.05 * t)  # amplitude 8, fréquence basse pour oscillations visibles
+    y = 8.0 * math.sin(0.05 * t)  
     return np.array([x, y])
 
 # ---------- QP-based CBF correction ----------
@@ -54,13 +53,10 @@ def SafeArea_discrete_all(Xi, u_ref, X_others, D, dt):
     X_others : array (m,2) des autres agents
     Renvoie : commande corrigée u (2,)
     """
-    # QP: minimize (u - u_ref)^T (u - u_ref)  => Q = 2I, c = -2 u_ref
+
     Q = matrix(2.0 * np.eye(2))
     c = matrix(-2.0 * u_ref)
 
-    # Construire contraintes A u <= b à partir des CBFs :
-    # grad_h = 2 (Xi - Xj), contrainte: grad_h^T u >= -alpha * h / dt
-    # => -grad_h^T u <= alpha * h / dt
     A_list = []
     b_list = []
 
@@ -100,7 +96,7 @@ def step_consensus_with_leader(X, t):
     N = len(X)
     U = np.zeros_like(X)
 
-    # pondération du barycentre : le leader compte plus (augmenté pour un suivi plus serré)
+    # pondération du barycentre
     leader_weight = 10.0
     weights = np.ones(N)
     weights[leader_idx] = leader_weight
@@ -120,7 +116,7 @@ def step_consensus_with_leader(X, t):
             u_ref = k * (center - Xi)
         U[i] = SafeArea_discrete_all(Xi, u_ref, X_others, D, dt)
 
-    # mise à jour positions (vectorisée)
+    # mise à jour positions
     X_new = X + U * dt + v
     return X_new
 
