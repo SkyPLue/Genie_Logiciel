@@ -3,10 +3,12 @@ import matplotlib.pyplot as plt
 import math
 import copy
 from cvxopt import matrix, solvers
+from CBF import SafeArea_discrete_all
 
 solvers.options['show_progress'] = False
 
 # ---------- Données ----------
+
 # paramètres du leader
 v = np.array([1.2, 1.2])      
 dt = 0.1
@@ -19,7 +21,7 @@ k_leader = 2.0
 leader_idx = 0
 leader_speed = 0.2      
 
-# ---------- utilitaires ----------
+# ---------- Utilitaires ----------
 
 # Créé une formation d'agent en cercle
 def circle(n_points, radius, center):
@@ -43,86 +45,11 @@ def plot_trajectories(hist, title="Consensus + Leader + CBF"):
     plt.legend()
     plt.show()
 
-# Créé une trajectoire sinusoidale pour leader
+# Créé une trajectoire pour le leader
 def leader_trajectory(t):
     x = leader_speed * t
     y = 8.0 * math.sin(0.05 * t)  
     return np.array([x, y])
-
-# ---------- QP-based CBF correction ----------
-def SafeArea_discrete_all(Xi, u_ref, X_others, D, dt):
-    """
-    Xi : position agent i (2,)
-    u_ref : commande de référence (2,)
-    X_others : array (m,2) des autres agents
-    Renvoie : commande corrigée u (2,)
-    """
-
-    Q = matrix(2.0 * np.eye(2))
-    c = matrix(-2.0 * u_ref)
-
-    A_list = []
-    b_list = []
-
-    for Xj in X_others:
-        diff = Xi - Xj
-        dist2 = np.dot(diff, diff)
-        h = dist2 - D**2
-        grad_h = 2.0 * diff
-        if np.linalg.norm(grad_h) < 1e-8:
-            continue
-        A_list.append(-grad_h.reshape(1,2))
-        b_list.append(alpha * h / dt)
-
-    if not A_list:
-        return u_ref
-
-    A = matrix(np.vstack(A_list))
-    b = matrix(np.array(b_list, dtype=float).reshape(-1,1))
-
-    try:
-        sol = solvers.qp(Q, c, A, b)
-        if sol['status'] != 'optimal':
-            return u_ref
-        u_opt = np.array(sol['x']).flatten()
-        return u_opt
-    except Exception as e:
-        return u_ref
-
-# ---------- dynamique de consensus avec leader ----------
-def step_consensus_with_leader(X, t):
-    """
-    X : (N,2) positions
-    t : temps courant (s)
-    Renvoie X_new
-    """
-    X = np.asarray(X, dtype=float)
-    N = len(X)
-    U = np.zeros_like(X)
-
-    # pondération du barycentre
-    leader_weight = 10.0
-    weights = np.ones(N)
-    weights[leader_idx] = leader_weight
-    center = np.average(X, axis=0, weights=weights)
-    
-    # position désirée du leader
-    leader_desired = leader_trajectory(t)
-
-    for i in range(N):
-        Xi = X[i]
-        X_others = np.delete(X, i, axis=0)
-        if i == leader_idx:
-            # leader : suit la trajectoire (loi proportionnelle)
-            u_ref = k_leader * (leader_desired - Xi)
-        else:
-            # follower : mouvement vers le barycentre
-            u_ref = k * (center - Xi)
-        U[i] = SafeArea_discrete_all(Xi, u_ref, X_others, D, dt)
-
-    # mise à jour positions
-    X_new = X + U * dt + v
-    return X_new
 
 # ---------------- main ----------------
 if __name__ == "__main__":
