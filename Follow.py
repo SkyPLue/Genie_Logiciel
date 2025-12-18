@@ -11,14 +11,8 @@ solvers.options['show_progress'] = False
 # ---------- Données ----------
 
 # paramètres du leader
-default_velocity = np.array([1.2, 1.2])      
 dt = 0.1
-alpha = 0.1
-D = 3.0                      
-k = 2.0                      
 k_leader = 2.0               
-
-# paramètres du leader
 leader_idx = 0
 leader_speed = 0.2      
 
@@ -44,7 +38,6 @@ def display_final_trajectories(hist, title="Consensus + Leader + CBF"):
     plt.legend()
     plt.show()
 
-# Créé une trajectoire pour le leader
 def Create_leader_trajectory(t):
     x = leader_speed * t
     y = 8.0 * math.sin(0.05 * t)  
