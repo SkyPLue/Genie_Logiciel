@@ -6,19 +6,22 @@ from cvxopt import matrix, solvers
 
 solvers.options['show_progress'] = False
 
-# ---------- paramètres ----------
-v = np.array([0.0, 0.0])      
+# ---------- Données ----------
+# paramètres du leader
+v = np.array([1.2, 1.2])      
 dt = 0.1
 alpha = 0.1
 D = 3.0                      
 k = 2.0                      
 k_leader = 2.0               
 
-# leader params
+# paramètres du leader
 leader_idx = 0
-leader_speed = 0.2       # utilisé dans la trajectoire
+leader_speed = 0.2      
 
 # ---------- utilitaires ----------
+
+# Créé une formation d'agent en cercle
 def circle(n_points, radius, center):
     return np.array([
         [center[0] + radius * math.cos(2 * math.pi * i / n_points),
@@ -26,6 +29,7 @@ def circle(n_points, radius, center):
         for i in range(n_points)
     ])
 
+# Affiche le plot final
 def plot_trajectories(hist, title="Consensus + Leader + CBF"):
     for i in range(len(hist[0])):
         X = [step[i,0] for step in hist]
@@ -39,8 +43,8 @@ def plot_trajectories(hist, title="Consensus + Leader + CBF"):
     plt.legend()
     plt.show()
 
+# Créé une trajectoire sinusoidale pour leader
 def leader_trajectory(t):
-    # Trajectoire sinusoidale pour une visualisation claire du suivi
     x = leader_speed * t
     y = 8.0 * math.sin(0.05 * t)  
     return np.array([x, y])
