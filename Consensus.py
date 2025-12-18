@@ -17,10 +17,9 @@ k_leader = 2.0
 
 # paramètres du leader
 leader_idx = 0
-leader_speed = 0.2 
 
 # ---------- dynamique de consensus avec leader ----------
-def step_consensus_with_leader(X, t):
+def step_consensus_with_leader(X, t, leader_speed):
     """
     X : (N,2) positions
     t : temps courant (s)

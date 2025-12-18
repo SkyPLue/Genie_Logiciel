@@ -4,13 +4,14 @@ import math
 import copy
 from cvxopt import matrix, solvers
 from CBF import SafeArea_discrete_all
+from Consensus import step_consensus_with_leader
 
 solvers.options['show_progress'] = False
 
 # ---------- Données ----------
 
 # paramètres du leader
-v = np.array([1.2, 1.2])      
+default_velocity = np.array([1.2, 1.2])      
 dt = 0.1
 alpha = 0.1
 D = 3.0                      
@@ -54,7 +55,7 @@ if __name__ == "__main__":
     # initialisation : agents sur un cercle
     N_agents = 4
     data = Create_Circle_Formation(N_agents, 15.0, (0.0, 0.0))
-    # Position initiale du leader alignée avec sa trajectoire
+    # Position initiale du leader alignée adefault_velocityec sa trajectoire
     data[leader_idx] = Create_leader_trajectory(0.0)
     print("Moyenne initiale :", np.mean(data, axis=0))
 
