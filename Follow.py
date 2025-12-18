@@ -23,16 +23,14 @@ leader_speed = 0.2
 
 # ---------- Utilitaires ----------
 
-# Créé une formation d'agent en cercle
-def circle(n_points, radius, center):
+def Create_Circle_Formation(n_points, radius, center):
     return np.array([
         [center[0] + radius * math.cos(2 * math.pi * i / n_points),
          center[1] + radius * math.sin(2 * math.pi * i / n_points)]
         for i in range(n_points)
     ])
 
-# Affiche le plot final
-def plot_trajectories(hist, title="Consensus + Leader + CBF"):
+def display_final_trajectories(hist, title="Consensus + Leader + CBF"):
     for i in range(len(hist[0])):
         X = [step[i,0] for step in hist]
         Y = [step[i,1] for step in hist]
@@ -46,7 +44,7 @@ def plot_trajectories(hist, title="Consensus + Leader + CBF"):
     plt.show()
 
 # Créé une trajectoire pour le leader
-def leader_trajectory(t):
+def Create_leader_trajectory(t):
     x = leader_speed * t
     y = 8.0 * math.sin(0.05 * t)  
     return np.array([x, y])
@@ -55,9 +53,9 @@ def leader_trajectory(t):
 if __name__ == "__main__":
     # initialisation : agents sur un cercle
     N_agents = 4
-    data = circle(N_agents, 15.0, (0.0, 0.0))
+    data = Create_Circle_Formation(N_agents, 15.0, (0.0, 0.0))
     # Position initiale du leader alignée avec sa trajectoire
-    data[leader_idx] = leader_trajectory(0.0)
+    data[leader_idx] = Create_leader_trajectory(0.0)
     print("Moyenne initiale :", np.mean(data, axis=0))
 
     T = 1000
@@ -70,7 +68,7 @@ if __name__ == "__main__":
         t += dt
 
     # Affichage des trajectoires finales
-    plot_trajectories(hist, title="Swarm guided by leader (sinusoidal trajectory) with CBF")
+    display_final_trajectories(hist, title="Swarm guided by leader (sinusoidal trajectory) with CBF")
 
     # Animation avec tracé des trajectoires
     plt.figure(figsize=(10, 8))
