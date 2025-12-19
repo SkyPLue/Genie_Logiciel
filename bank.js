@@ -1,4 +1,5 @@
 const bankDAO = require('./bankDAO');
+const bankTransfer = require('./bankTransfer');
 const transfer = require('./bankTransfer')
 
 const bank = {
@@ -7,7 +8,7 @@ const bank = {
     },
 
     transferMoney(accountID, amount) {
-        return transfer(accountID, amount)
+        return bankTransfer.transfer(accountID, amount)
     }
 };
 module.exports = bank;

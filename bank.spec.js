@@ -1,5 +1,6 @@
 const bankDAO = require('./bankDAO');
 const bank = require('./bank');
+const bankTransfer = require('./bankTransfer')
 
 afterEach(() => {
   // restore the spy created with spyOn
@@ -27,4 +28,14 @@ test('passage du accountID ', () => {
 
 test('appel de transfer par transferMoney ', () => {
   expect(bank.transferMoney(10, 20)).toBe();
+});
+
+test('appel de transfer par Mock de la transferMoney ', () => {
+  const accountID = 10;
+  const amount = 20;
+  const spy = jest.spyOn(bankTransfer, 'transfer').mockReturnValue();
+
+  bank.transferMoney(accountID, amount);
+
+  expect(spy).toHaveBeenCalledWith(accountID, amount);
 });
