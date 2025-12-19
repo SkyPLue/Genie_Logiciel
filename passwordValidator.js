@@ -7,6 +7,11 @@ function passwordValidator(password) {
     if (password.search(regex1) === -1) {
         return false
     }
+
+    var regex2 = /[A-Za-z]/;
+    if (password.search(regex2) === -1) {
+        return false
+    }
     return true
 }
 module.exports = passwordValidator;
