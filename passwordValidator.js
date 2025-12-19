@@ -1,15 +1,20 @@
-function passwordValidator(password) {
-    if (password.length < 8) {
+function passwordValidator(password, minLength, minNumber, minLetter) {
+
+    if (minLength === 0) {
         return false
     }
 
-    var regex1 = /[0-9]/;
-    if (password.search(regex1) === -1) {
+    if (password.length < minLength) {
         return false
     }
 
-    var regex2 = /[A-Za-z]/;
-    if (password.search(regex2) === -1) {
+    var regex1 = /[0-9]/g;
+    if (password.search(regex1) < minNumber) {
+        return false
+    }
+
+    var regex2 = /[A-Za-z]/g;
+    if (password.search(regex2) < minLetter) {
         return false
     }
     return true
