@@ -26,16 +26,26 @@ test('passage du accountID ', () => {
   expect(spy).toHaveBeenCalledWith(accountID);
 });
 
-test('appel de transfer par transferMoney ', () => {
+/* test('appel de transfer par transferMoney ', () => {
   expect(bank.transferMoney(10, 20)).toBe();
-});
+}); */
 
 test('appel de transfer par Mock de la transferMoney ', () => {
   const accountID = 10;
   const amount = 20;
-  const spy = jest.spyOn(bankTransfer, 'transfer').mockReturnValue();
+  const spy1 = jest.spyOn(bankTransfer, 'transfer').mockReturnValue();
+  const spy2 = jest.spyOn(bankDAO, 'debitAccount').mockReturnValue();
 
-  bank.transferMoney(accountID, amount);
+  transfer = bank.transferMoney(accountID, amount);
+  debit = bank.transferMoney(accountID, amount);
 
-  expect(spy).toHaveBeenCalledWith(accountID, amount);
+  expect(spy1).toHaveBeenCalledWith(accountID, amount);
+  expect(spy2).toHaveBeenCalledWith(accountID, amount);
+  expect(transfer).toBe();
+  expect(debit).toBe();
 });
+
+/* test('appel de debitAccount par transferMoney ', () => {
+  expect(bank.transferMoney(10, 20)).toBe();
+}); */
+

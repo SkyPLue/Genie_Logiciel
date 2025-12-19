@@ -8,7 +8,9 @@ const bank = {
     },
 
     transferMoney(accountID, amount) {
-        return bankTransfer.transfer(accountID, amount)
+        const transfer =  bankTransfer.transfer(accountID, amount);
+        const debit = bankDAO.debitAccount(accountID, amount);
+        return transfer, debit;
     }
 };
 module.exports = bank;
