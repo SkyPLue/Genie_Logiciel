@@ -24,3 +24,7 @@ test('passage du accountID ', () => {
 
   expect(spy).toHaveBeenCalledWith(accountID);
 });
+
+test('appel de transfer par transferMoney ', () => {
+  expect(bank.transferMoney(10, 20)).toBe();
+});
