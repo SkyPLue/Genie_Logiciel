@@ -12,3 +12,6 @@ test('password without number ', () => {
   expect(passwordValidator("Bonjour!")).toBe(false);
 });
 
+test('password without letter ', () => {
+  expect(passwordValidator("12345678")).toBe(false);
+});
