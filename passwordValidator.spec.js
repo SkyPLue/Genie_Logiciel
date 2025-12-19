@@ -9,6 +9,6 @@ test('password length >= 8 ', () => {
 });
 
 test('password without number ', () => {
-  expect(passwordValidator("Bonjour!")).toBe(true);
+  expect(passwordValidator("Bonjour!")).toBe(false);
 });
 
