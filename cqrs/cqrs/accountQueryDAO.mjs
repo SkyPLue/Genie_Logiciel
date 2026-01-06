@@ -1,3 +1,5 @@
+import { ACCOUNT_LIST } from "./database.mjs";
+
 export const accountQueryDAO = {
     retrieveAccount(id) {
         let acc = ACCOUNT_LIST.find(acc => acc.id === id);

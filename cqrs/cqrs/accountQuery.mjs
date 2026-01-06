@@ -1,8 +1,10 @@
+import { accountQueryDAO } from "./accountQueryDAO.mjs";
+
 export const accountQuery = {
-   getAccount(id) {
-       return accountDAO.retrieveAccount(id);
-     },
+    getAccount(id) {
+       return accountQueryDAO.retrieveAccount(id);
+    },
     getAccountList() {
-        return accountDAO.retrieveAccountList()
+        return accountQueryDAO.retrieveAccountList()
     },
 };
