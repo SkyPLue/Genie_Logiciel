@@ -1,4 +1,5 @@
 import { ACCOUNT_LIST } from "./database.mjs";
+import { queryDatabase } from "./queryDatabase.mjs";
 
 export const accountQueryDAO = {
     retrieveAccount(id) {
@@ -7,6 +8,6 @@ export const accountQueryDAO = {
         return {id: acc.id, name: name, creationDate: acc.creationDate};
       },
     retrieveAccountList() {
-        return ACCOUNT_LIST.map(({id, lastName, firstName}) => ({id, lastName, firstName}));
+        return queryDatabase.accountSummaryList;
       },
 };
