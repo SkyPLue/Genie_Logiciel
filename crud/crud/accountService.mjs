@@ -10,7 +10,10 @@ export const accountService = {
     return accountDAO.retrieveAccountList()
   },
   saveAccount(id, lastName, firstName) {
-    return accountDAO.updateAccount(new Account(id, lastName, firstName));
+    let acc = accountDAO.restore(id)
+    acc.firstName = firstName;
+    acc.lastName = lastName;
+    return accountDAO.updateAccount(acc);
   },
   getAccount(id) {
     return accountDAO.retrieveAccount(id);

@@ -17,4 +17,8 @@ export const accountDAO = {
     let name = acc.lastName + " " + acc.firstName;
     return {id: acc.id, name: name, creationDate: acc.creationDate};
   },
+  restore(id) {
+    let acc = ACCOUNT_LIST.find(acc => acc.id === id);
+    return new Account(acc.id, acc.lastName, acc.firstName, acc.creationDate);
+  }
 };
