@@ -6,7 +6,9 @@ export const accountService = {
     accountDAO.insertAccount(new Account(null, lastName, firstName));
     return new Account(null, lastName, firstName);
   },
-  getAccountList() {},
+  getAccountList() {
+    return accountDAO.retrieveAccountList()
+  },
   saveAccount(id, lastName, firstName) {},
   getAccount(id) {},
 };
