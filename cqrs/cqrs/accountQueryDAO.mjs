@@ -1,13 +1,21 @@
 import { ACCOUNT_LIST } from "./database.mjs";
 import { queryDatabase } from "./queryDatabase.mjs";
+import { cache } from "./cache.mjs";
 
 export const accountQueryDAO = {
     retrieveAccount(id) {
-        let acc = ACCOUNT_LIST.find(acc => acc.id === id);
-        let name = acc.lastName + " " + acc.firstName;
-        return {id: acc.id, name: name, creationDate: acc.creationDate};
+        return cache.accountCache[id];
       },
     retrieveAccountList() {
         return queryDatabase.accountSummaryList;
       },
+    
+    insertAccountCache(id, name) {
+        cache.accountCache[id] = name;
+        },
+    
+    saveAccountCache(id, name) {
+        cache.accountCache[id] = name;
+        },
+
 };
