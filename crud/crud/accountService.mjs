@@ -12,5 +12,7 @@ export const accountService = {
   saveAccount(id, lastName, firstName) {
     return accountDAO.updateAccount(new Account(id, lastName, firstName));
   },
-  getAccount(id) {},
+  getAccount(id) {
+    return accountDAO.retrieveAccount(id);
+  },
 };

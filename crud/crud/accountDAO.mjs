@@ -8,12 +8,13 @@ export const accountDAO = {
     return ACCOUNT_LIST.map(({id, lastName, firstName}) => ({id, lastName, firstName}));
   },
   updateAccount(account) {
-    let acc = ACCOUNT_LIST.find(acc => acc.id === account.id);
-    acc.lastName = account.lastName;
-    acc.firstName = account.firstName;
-    console.log({id: acc.id, lastName: acc.lastName, firstName: acc.firstName});
+    let findIndex = ACCOUNT_LIST.findIndex(acc => acc.id === account.id);
+    ACCOUNT_LIST[findIndex] = account;
+    console.log(ACCOUNT_LIST);
   },
   retrieveAccount(id) {
-
+    let acc = ACCOUNT_LIST.find(acc => acc.id === id);
+    let name = acc.lastName + " " + acc.firstName;
+    return {id: acc.id, name: name, creationDate: acc.creationDate};
   },
 };
