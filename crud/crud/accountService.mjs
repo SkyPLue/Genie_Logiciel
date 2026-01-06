@@ -9,6 +9,8 @@ export const accountService = {
   getAccountList() {
     return accountDAO.retrieveAccountList()
   },
-  saveAccount(id, lastName, firstName) {},
+  saveAccount(id, lastName, firstName) {
+    return accountDAO.updateAccount(new Account(id, lastName, firstName));
+  },
   getAccount(id) {},
 };
