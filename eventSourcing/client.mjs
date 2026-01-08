@@ -22,5 +22,5 @@ console.log(eventsByAccountId1);
 let eventsByAccountId2 = eventSourcing.getEventsByAccountId(accounts[1].id);
 console.log(eventsByAccountId2);
 
-let account = accountQuery.getAccount(accounts[0].id);
-console.log(account);
+let allEvents = eventSourcing.getEvents();
+console.log(allEvents);
