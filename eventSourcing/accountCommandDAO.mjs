@@ -26,16 +26,6 @@ export const accountCommandDAO = {
     
     restore(id) {
         let listevent = eventSourcing.getEventsByAccountId(id);
-        /* listevent.forEach(event => {
-            if (event.type === "AccountCreated") {
-                let nameParts = event.payload.split(" ");
-                account = new Account(event.accountId, nameParts[0], nameParts[1]);
-            } else if (event.type === "AccountUpdated") {
-                let nameParts = event.payload.split(" ");
-                account.lastName = nameParts[0];
-                account.firstName = nameParts[1];
-            }
-        }); */
         return listevent.reduce((acc, event) => {
           if (event.type === "AccountCreated") {
             return new Account(event.accountId, event.payload.lastName, event.payload.firstName);
